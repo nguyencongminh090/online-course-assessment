@@ -1,15 +1,33 @@
+# Online Course Assessment
 
-**General Notes**
+This Django application extends the [IBM Skills Network starter project](https://github.com/ibm-developer-skills-network/tfjzl-final-cloud-app-with-database) with an assessment for enrolled learners. Staff can add questions to lessons and manage answer choices in Django Admin.
 
-An `onlinecourse` app has already been provided in this repo upon which you will be adding a new assesement feature.
+## Run locally
 
-- If you want to develop the final project on Theia hosted by [IBM Developer Skills Network](https://labs.cognitiveclass.ai/), you will need to create the same project structure on Theia workspace and save it everytime you close the browser
-- Or you could develop the final project locally by setting up your own Python runtime and IDE
-- Hints for the final project are left on source code files
-- You may choose any cloud platform for deployment (default is IBM Cloud Foundry)
-- Depends on your deployment, you may choose any SQL database Django supported such as SQLite3, PostgreSQL, and MySQL (default is SQLite3)
+Prerequisites are Python 3.13 and an internet connection for installing dependencies and loading Bootstrap.
 
-**ER Diagram**
-For your reference, we have prepared the ER diagram design for the new assesement feature.
+```sh
+python3.13 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python manage.py migrate
+python manage.py loaddata mock_exam
+python manage.py createsuperuser
+python manage.py runserver
+```
 
-![Onlinecourse ER Diagram](https://github.com/ibm-developer-skills-network/final-cloud-app-with-database/blob/master/static/media/course_images/onlinecourse_app_er.png)
+Open `http://127.0.0.1:8000/admin/` and sign in as the superuser to manage courses, lessons, questions, choices, and submissions.
+
+Open `http://127.0.0.1:8000/onlinecourse/` and register or sign in. Enroll in **Introduction to Django**, select answers in the mock exam, and submit. For the example exam, select **python manage.py migrate**, both **ForeignKey** and **ManyToManyField**, and **An HTTP response**.
+
+A question earns its full point value when the learner selects every correct choice and no incorrect choices. The passing score is greater than 80%, as in the starter template.
+
+## Verify
+
+```sh
+python manage.py check
+python manage.py makemigrations --check --dry-run
+python manage.py test
+```
+
+See the [submission checklist](submission/README.md) for the five file links and two screenshots.

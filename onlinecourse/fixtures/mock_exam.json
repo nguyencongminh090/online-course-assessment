@@ -1,0 +1,142 @@
+[
+{
+  "model": "onlinecourse.course",
+  "pk": 1,
+  "fields": {
+    "name": "Introduction to Django",
+    "image": "course_images/django.png",
+    "description": "Build a Django application using models, views, and templates.",
+    "pub_date": "2026-12-04",
+    "total_enrollment": 0,
+    "instructors": []
+  }
+},
+{
+  "model": "onlinecourse.lesson",
+  "pk": 1,
+  "fields": {
+    "title": "Models and migrations",
+    "order": 0,
+    "course": 1,
+    "content": "Define your data with Django models and apply schema changes with migrations."
+  }
+},
+{
+  "model": "onlinecourse.lesson",
+  "pk": 2,
+  "fields": {
+    "title": "URLs, views, and templates",
+    "order": 1,
+    "course": 1,
+    "content": "Map a URL to a view and use a template to render an HTML response."
+  }
+},
+{
+  "model": "onlinecourse.question",
+  "pk": 1,
+  "fields": {
+    "lesson": 1,
+    "question_text": "Which command applies pending database migrations?",
+    "grade": 4
+  }
+},
+{
+  "model": "onlinecourse.question",
+  "pk": 2,
+  "fields": {
+    "lesson": 1,
+    "question_text": "Which Django fields represent relationships between models?",
+    "grade": 3
+  }
+},
+{
+  "model": "onlinecourse.question",
+  "pk": 3,
+  "fields": {
+    "lesson": 2,
+    "question_text": "What does a Django view return to the browser?",
+    "grade": 3
+  }
+},
+{
+  "model": "onlinecourse.choice",
+  "pk": 1,
+  "fields": {
+    "question": 1,
+    "choice_text": "python manage.py migrate",
+    "is_correct": true
+  }
+},
+{
+  "model": "onlinecourse.choice",
+  "pk": 2,
+  "fields": {
+    "question": 1,
+    "choice_text": "python manage.py runserver",
+    "is_correct": false
+  }
+},
+{
+  "model": "onlinecourse.choice",
+  "pk": 3,
+  "fields": {
+    "question": 1,
+    "choice_text": "python manage.py makemigrations",
+    "is_correct": false
+  }
+},
+{
+  "model": "onlinecourse.choice",
+  "pk": 4,
+  "fields": {
+    "question": 2,
+    "choice_text": "ForeignKey",
+    "is_correct": true
+  }
+},
+{
+  "model": "onlinecourse.choice",
+  "pk": 5,
+  "fields": {
+    "question": 2,
+    "choice_text": "ManyToManyField",
+    "is_correct": true
+  }
+},
+{
+  "model": "onlinecourse.choice",
+  "pk": 6,
+  "fields": {
+    "question": 2,
+    "choice_text": "CharField",
+    "is_correct": false
+  }
+},
+{
+  "model": "onlinecourse.choice",
+  "pk": 7,
+  "fields": {
+    "question": 3,
+    "choice_text": "An HTTP response",
+    "is_correct": true
+  }
+},
+{
+  "model": "onlinecourse.choice",
+  "pk": 8,
+  "fields": {
+    "question": 3,
+    "choice_text": "A URL pattern",
+    "is_correct": false
+  }
+},
+{
+  "model": "onlinecourse.choice",
+  "pk": 9,
+  "fields": {
+    "question": 3,
+    "choice_text": "A migration file",
+    "is_correct": false
+  }
+}
+]

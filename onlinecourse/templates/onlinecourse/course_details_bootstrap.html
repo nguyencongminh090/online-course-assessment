@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ course.name }} | Online Course</title>
+</head>
+
+<body>
+    <!-- Navigation bar -->
+    <nav class="navbar navbar-light bg-light">
+        <div class="container-fluid">
+            <div class="navbar-header">
+                  <a class="navbar-brand" href="{% url 'onlinecourse:index' %}">Home</a>
+            </div>
+            <ul class="nav navbar-nav navbar-right">
+                {% if user.is_authenticated %}
+                <li>
+                    <a class="btn btn-link" href="#">{{ user.first_name }}({{ user.username }})</a>
+                    <a class="btn btn-link" href="{% url 'onlinecourse:logout' %}">Logout</a>
+                </li>
+                {% else %}
+                <li>
+                    <form class="form-inline" action="{% url 'onlinecourse:login' %}" method="post">
+                        {% csrf_token %}
+                        <div class="input-group">
+                            <input type="text" class="form-control" placeholder="Username" name="username" >
+                            <input type="password" class="form-control" placeholder="Password" name="psw" >
+                            <button class="btn btn-primary" type="submit">Login</button>
+                            <a class="btn btn-link" href="{% url 'onlinecourse:registration' %}">Sign Up</a>
+                        </div>
+                    </form>
+                </li>
+                {% endif %}
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container py-4">
+        <h1>{{ course.name }}</h1>
+        {% for lesson in course.lesson_set.all|dictsort:"order" %}
+            <article class="card mb-3">
+                <h2 class="card-header h5">Lesson {{ lesson.order|add:1 }}: {{ lesson.title }}</h2>
+                <div class="card-body">{{ lesson.content|linebreaksbr }}</div>
+            </article>
+        {% empty %}
+            <p>No lessons are available.</p>
+        {% endfor %}
+
+        {% if is_enrolled and questions %}
+            <section class="mt-4" aria-labelledby="exam-heading">
+                <h2 id="exam-heading">Mock exam</h2>
+                <p>Select all correct answers for each question.</p>
+                <form action="{% url 'onlinecourse:submit' course.id %}" method="post">
+                    {% csrf_token %}
+                    {% for question in questions %}
+                        <fieldset class="border rounded p-3 mb-3">
+                            <legend class="h5 w-auto px-2">{{ forloop.counter }}. {{ question.question_text }}</legend>
+                            {% for choice in question.choice_set.all %}
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="choice"
+                                           id="choice-{{ choice.id }}" value="{{ choice.id }}">
+                                    <label class="form-check-label" for="choice-{{ choice.id }}">{{ choice.choice_text }}</label>
+                                </div>
+                            {% endfor %}
+                        </fieldset>
+                    {% endfor %}
+                    <button class="btn btn-primary" type="submit">Submit exam</button>
+                </form>
+            </section>
+        {% elif user.is_authenticated and not is_enrolled %}
+            <form action="{% url 'onlinecourse:enroll' course.id %}" method="post">
+                {% csrf_token %}
+                <button class="btn btn-primary" type="submit">Enroll</button>
+            </form>
+        {% endif %}
+    </main>
+</body>
+</html>

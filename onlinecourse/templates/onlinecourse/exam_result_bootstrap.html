@@ -2,54 +2,53 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    {% load static %}
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <title>Exam Results | {{ course.name }}</title>
 </head>
 <body>
-
- <nav class="navbar navbar-light bg-light">
-    <div class="container-fluid">
-        <div class="navbar-header">
-              <a class="navbar-brand" href="{% url 'onlinecourse:index' %}">Home</a>
+    <nav class="navbar navbar-light bg-light">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'onlinecourse:index' %}">Online Course</a>
+            <a class="btn btn-link" href="{% url 'onlinecourse:logout' %}">Log out</a>
         </div>
-        <ul class="nav navbar-nav navbar-right">
-            {% if user.is_authenticated %}
-            <li>
-                <a class="btn btn-link" href="#">{{ user.first_name }}({{ user.username }})</a>
-                <a class="btn btn-link" href="{% url 'onlinecourse:logout' %}">Logout</a>
-            </li>
-            {% else %}
-            <li>
-                <form class="form-inline" action="{% url 'onlinecourse:login' %}" method="post">
-                    {% csrf_token %}
-                    <div class="input-group">
-                        <input type="text" class="form-control" placeholder="Username" name="username" >
-                        <input type="password" class="form-control" placeholder="Username" name="psw" >
-                        <button class="btn btn-primary" type="submit">Login</button>
-                        <a class="btn btn-link" href="{% url 'onlinecourse:registration' %}">Sign Up</a>
-                    </div>
-                </form>
-            </li>
-            {% endif %}
-        </ul>
-    </div>
-</nav>
-
-<div class="container-fluid">
-    {% if grade > 80 %}
-    <div class="alert alert-success">
-       <!--HINT Display passed info -->
-    </div>
+    </nav>
+    <main class="container py-4">
+        <h1>{{ course.name }}</h1>
+        {% if passed %}
+            <div class="alert alert-success" role="status">
+                <h2 class="h4">Congratulations, {{ user.first_name|default:user.username }}!</h2>
+                <p class="mb-0">You passed the exam. Score: <strong>{{ grade|floatformat:"-2" }}%</strong> ({{ points }} / {{ total_points }} points)</p>
+            </div>
         {% else %}
-        <div class="alert alert-danger">
-            <!--HINT Display failed info -->
-        </div>
-        <a class="btn btn-link text-danger" href="{% url 'onlinecourse:course_details' course.id %}">Re-test</a>
+            <div class="alert alert-danger" role="status">
+                <h2 class="h4">You did not pass the exam.</h2>
+                <p class="mb-0">Score: <strong>{{ grade|floatformat:"-2" }}%</strong> ({{ points }} / {{ total_points }} points)</p>
+            </div>
+            <a href="{% url 'onlinecourse:course_details' course.id %}#exam-heading" class="btn btn-outline-primary mb-3">Retake exam</a>
         {% endif %}
-        <div class="card-columns-vertical mt-1">
-        <h5 class="">Exam results</h5>
-            <!--HINT Display exam results-->
-        </div>
-    </div>
+
+        <h2 class="h4 mt-4">Exam results</h2>
+        {% for result in results %}
+            <article class="card mb-3">
+                <h3 class="card-header h5">{{ forloop.counter }}. {{ result.question.question_text }}</h3>
+                <div class="card-body">
+                    <p class="mb-2 {% if result.correct %}text-success{% else %}text-danger{% endif %}">
+                        <strong>{% if result.correct %}Correct{% else %}Incorrect{% endif %}</strong>
+                        · {{ result.earned }} / {{ result.question.grade }} points
+                    </p>
+                    <ul class="mb-0">
+                        {% for answer in result.choices %}
+                            <li>
+                                {{ answer.choice.choice_text }}
+                                {% if answer.choice.is_correct %}<span class="text-success">· Correct answer</span>{% endif %}
+                                {% if answer.selected %}<strong>· Your answer</strong>{% endif %}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </article>
+        {% endfor %}
+    </main>
 </body>
 </html>
